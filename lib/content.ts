@@ -182,7 +182,8 @@ export const SOCIAL = {
   },
   instagram: {
     label: "Instagram",
-    href: "https://www.instagram.com/winnertecnologia/",
+    // Temporary: founder's profile until the company has its own account.
+    href: "https://www.instagram.com/dudu_diaspf/",
   },
   linkedin: {
     label: "LinkedIn",

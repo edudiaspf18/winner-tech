@@ -36,7 +36,8 @@ export function buildJsonLd() {
           areaServed: "BR",
           availableLanguage: "pt-BR",
         },
-        sameAs: [SOCIAL.instagram.href, SOCIAL.linkedin.href],
+        // Instagram left out while it points to a personal profile, not the company.
+        sameAs: [SOCIAL.linkedin.href],
       },
       {
         "@type": "WebSite",
