@@ -1,8 +1,7 @@
-import { CTA_LABEL, HERO, BRAND_NAME } from "@/lib/content";
+import { CTA_LABEL, HERO } from "@/lib/content";
 import { WA_HIRE_HREF } from "@/lib/whatsapp";
 import { HireCta } from "@/components/hire-cta";
 import { HeroBackdrop, HeroDevices } from "@/components/hero-scene";
-import { BrandMark } from "@/components/brand-mark";
 
 export function Hero() {
   return (
@@ -14,16 +13,6 @@ export function Hero() {
 
       <div className="relative z-10 mx-auto flex min-h-[calc(100svh-var(--header-h))] max-w-7xl flex-col justify-center gap-10 px-4 pb-16 pt-6 sm:gap-12 sm:px-6 sm:pb-20 sm:pt-8 lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-8 lg:px-8 lg:pb-24">
         <div className="max-w-3xl">
-          <div
-            style={{ "--i": 0 } as React.CSSProperties}
-            className="hero-in mb-4 flex items-center gap-2.5 text-[var(--accent)] sm:mb-6 sm:gap-3"
-          >
-            <BrandMark className="h-auto w-10 shrink-0 anim-float sm:w-12" />
-            <p className="font-display text-xs font-semibold uppercase tracking-[0.22em] sm:text-sm sm:tracking-[0.28em]">
-              {BRAND_NAME}
-            </p>
-          </div>
-
           <h1
             style={{ "--i": 1 } as React.CSSProperties}
             className="hero-in font-display max-w-[16ch] text-[clamp(1.9rem,8.2vw,5.2rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-[var(--ink)] sm:max-w-[14ch] sm:leading-[0.96]"

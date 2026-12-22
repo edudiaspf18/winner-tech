@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PRODUCTS, waContextName, type Product } from "@/lib/content";
 import { Reveal } from "@/components/reveal";
 import { useActiveProduct } from "@/components/active-product";
+import { SystemLines } from "@/components/system-lines";
+import { trackSpot } from "@/lib/spot";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -28,10 +31,11 @@ function RailCard({
       data-reveal-child
       data-product={product.name}
       tabIndex={0}
+      onPointerMove={trackSpot}
       onFocus={() => onActivate(activateName)}
       onMouseEnter={() => onActivate(activateName)}
       onClick={() => onActivate(activateName)}
-      className="group relative flex w-full min-h-[18rem] cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border-2 p-5 sm:min-h-[22rem] sm:rounded-[1.75rem] sm:p-6 md:p-7"
+      className="spot group relative flex w-full min-h-[18rem] cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border-2 p-5 sm:min-h-[22rem] sm:rounded-[1.75rem] sm:p-6 md:p-7"
       style={{
         opacity: 0,
         borderColor: `color-mix(in oklab, ${accent} 55%, transparent)`,
@@ -75,6 +79,14 @@ function RailCard({
           </p>
           {product.note ? (
             <p className="mt-3 text-xs text-[var(--ink-muted)]">{product.note}</p>
+          ) : null}
+          {product.href ? (
+            <Link
+              href={product.href}
+              className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[var(--ink)] underline underline-offset-4 transition-all duration-200 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            >
+              Conhecer o {product.name} <span aria-hidden>→</span>
+            </Link>
           ) : null}
         </div>
         <div
@@ -158,7 +170,7 @@ export function ProductRail() {
 
         <div
           ref={gridRef}
-          className="mx-auto mt-10 grid w-full max-w-6xl grid-cols-1 gap-4 pb-14 sm:mt-12 sm:grid-cols-2 sm:gap-5 sm:pb-20 md:items-stretch lg:mt-16 lg:grid-cols-4 lg:gap-5 lg:pb-24"
+          className="mx-auto mt-10 grid w-full max-w-6xl grid-cols-1 gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-5 md:items-stretch lg:mt-16 lg:grid-cols-4 lg:gap-5"
         >
           {PRODUCTS.map((product, index) => (
             <RailCard
@@ -169,6 +181,7 @@ export function ProductRail() {
             />
           ))}
         </div>
+        <SystemLines />
       </div>
     </section>
   );

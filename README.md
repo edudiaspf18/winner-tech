@@ -133,4 +133,4 @@ Pensado para Vercel ou qualquer host Node com `next start`. Não usar `output: '
 
 ## Contato
 
-WhatsApp: +55 62 99828-6169
+WhatsApp: +55 62 99426-7841

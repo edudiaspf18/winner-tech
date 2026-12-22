@@ -61,6 +61,13 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" className={`${syne.variable} ${dmSans.variable}`}>
       <body className="min-h-full overflow-x-clip antialiased">
+        {/* Every load starts at the top: no restored scroll; on reload the #section is dropped too. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'history.scrollRestoration="manual";if(performance.getEntriesByType("navigation")[0]?.type==="reload"&&location.hash)history.replaceState(history.state,"",location.pathname+location.search)',
+          }}
+        />
         <ActiveProductProvider>
           <SmoothScroll>{children}</SmoothScroll>
         </ActiveProductProvider>

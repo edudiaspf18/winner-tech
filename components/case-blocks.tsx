@@ -4,8 +4,11 @@ import Image from "next/image";
 import { CASES, CTA_LABEL, LACO_VERTICALS } from "@/lib/content";
 import { WA_HIRE_HREF } from "@/lib/whatsapp";
 import { HireCta } from "@/components/hire-cta";
-import { LumeUiMock, ZeloUiMock } from "@/components/product-ui-mocks";
+import { LumeUiMock } from "@/components/product-ui-mocks";
 import { Reveal } from "@/components/reveal";
+import { SystemSwitch } from "@/components/system-switch";
+import { trackSpot } from "@/lib/spot";
+import { SYSTEMS } from "@/lib/systems";
 
 export function CaseBlocks() {
   return (
@@ -27,10 +30,20 @@ export function CaseBlocks() {
         <div className="mt-8 grid gap-5 sm:mt-12 sm:gap-8 lg:grid-cols-2">
           {CASES.map((c) => (
             <Reveal key={c.name}>
-              <article className="flex h-full flex-col rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-7 lg:p-8">
+              <article onPointerMove={trackSpot} className="spot flex h-full flex-col rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-7 lg:p-8">
                 <p className="font-display text-xs font-semibold uppercase tracking-[0.24em] text-[var(--ink-muted)]">
                   {c.product}
                 </p>
+                {c.logo ? (
+                  <Image
+                    src={c.logo.src}
+                    width={c.logo.width}
+                    height={c.logo.height}
+                    alt=""
+                    className="mt-4 self-start"
+                    style={{ width: 140, height: "auto" }}
+                  />
+                ) : null}
                 <h3 className="font-display mt-3 text-2xl font-semibold text-[var(--ink)]">
                   {c.href ? (
                     <a
@@ -106,21 +119,10 @@ export function ProofPanels() {
           </p>
         </Reveal>
 
+        <SystemSwitch {...SYSTEMS.zelo.switchShot} name={SYSTEMS.zelo.name} />
+
         <div className="mt-8 grid gap-5 sm:mt-12 sm:gap-8 lg:grid-cols-2">
           <div className="flex flex-col gap-5 sm:gap-8">
-            <Reveal>
-              <figure className="overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)]">
-                <div className="border-b border-[var(--line)] px-5 py-3 text-xs uppercase tracking-[0.2em] text-[var(--ink-muted)]">
-                  Zelo · Tela Hoje
-                </div>
-                <div className="p-4 sm:p-5">
-                  <ZeloUiMock />
-                </div>
-                <figcaption className="border-t border-[var(--line)] px-5 py-4 text-sm text-[var(--ink-muted)]">
-                  Placa, vaga e status — mesmo palco da landing do Zelo.
-                </figcaption>
-              </figure>
-            </Reveal>
             <Reveal>
               <figure className="overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)]">
                 <div className="border-b border-[var(--line)] px-5 py-3 text-xs uppercase tracking-[0.2em] text-[var(--ink-muted)]">

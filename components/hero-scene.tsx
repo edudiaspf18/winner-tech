@@ -1,7 +1,11 @@
-"use client";
-
-import { useEffect, useRef, useSyncExternalStore } from "react";
-import gsap from "gsap";
+import Image, { type StaticImageData } from "next/image";
+import Link from "next/link";
+import agendar from "@/public/proof/zelo/agendar-mobile.png";
+import entrada from "@/public/proof/zelo/entrada.png";
+import lumeAgendar from "@/public/proof/lume-app/agendar.png";
+import lumeAgenda from "@/public/proof/lume-app/agenda.png";
+import inicio from "@/public/proof/zelo/inicio.png";
+import vistoria from "@/public/proof/zelo/vistoria-carro.png";
 
 /** Background mesh only */
 export function HeroBackdrop() {
@@ -12,238 +16,88 @@ export function HeroBackdrop() {
   );
 }
 
-const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
-
-function subscribeReducedMotion(onChange: () => void) {
-  const mq = window.matchMedia(REDUCED_QUERY);
-  mq.addEventListener("change", onChange);
-  return () => mq.removeEventListener("change", onChange);
+interface Device {
+  name: string;
+  about: string;
+  web: { image: StaticImageData; alt: string };
+  phones: StaticImageData[];
 }
 
-function getReducedMotion() {
-  return window.matchMedia(REDUCED_QUERY).matches;
-}
+const DEVICES: Device[] = [
+  {
+    name: "Zelo",
+    about: "para estética e oficina",
+    web: { image: entrada, alt: "Painel do Zelo com o orçamento aprovado pelo cliente." },
+    phones: [inicio, vistoria, agendar],
+  },
+  {
+    name: "Lume",
+    about: "para salão de beleza",
+    web: { image: lumeAgenda, alt: "Agenda do Lume com uma coluna por profissional." },
+    phones: [lumeAgendar],
+  },
+];
 
-/**
- * Site + app devices — in-flow on mobile, decorative on large screens.
- */
-export function HeroDevices({ className = "" }: { className?: string }) {
-  const root = useRef<HTMLDivElement>(null);
-  const reduced = useSyncExternalStore(
-    subscribeReducedMotion,
-    getReducedMotion,
-    () => false,
+function Screens({ device, eager }: { device: Device; eager: boolean }) {
+  const cycles = device.phones.length > 1;
+  return (
+    <span className="relative block pb-14 pr-6 sm:pb-16 sm:pr-10">
+      <span className="block aspect-[16/10] overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--surface)] shadow-[0_18px_40px_rgba(0,0,0,0.45)]">
+        <Image
+          src={device.web.image}
+          alt={device.web.alt}
+          sizes="(min-width: 1024px) 520px, 100vw"
+          priority={eager}
+          className="h-full w-full object-cover object-top"
+        />
+      </span>
+      <span className="absolute bottom-0 right-0 block aspect-[1/2.08] w-[28%] max-w-[10rem] overflow-hidden rounded-[1.4rem] border-4 border-[#1a2030] bg-black">
+        {device.phones.map((screen, index) => (
+          <Image
+            key={screen.src}
+            src={screen}
+            alt=""
+            fill
+            sizes="180px"
+            className={`object-cover object-top ${cycles ? "animate-screen motion-reduce:animate-none" : ""} ${index === 0 ? "" : "motion-reduce:hidden"}`}
+            style={cycles ? { animationDelay: `${index * 3 - 0.4}s` } : undefined}
+          />
+        ))}
+      </span>
+    </span>
   );
+}
 
-  useEffect(() => {
-    const el = root.current;
-    if (!el || reduced) return;
-
-    const site = el.querySelector<HTMLElement>("[data-device=site]");
-    const phone = el.querySelector<HTMLElement>("[data-device=phone]");
-    const bars = el.querySelectorAll<HTMLElement>("[data-bar]");
-    const status = el.querySelectorAll<HTMLElement>("[data-status]");
-    const slots = el.querySelectorAll<HTMLElement>("[data-slot]");
-
-    const loops: gsap.core.Tween[] = [];
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        [site, phone],
-        { opacity: 0, y: 20 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.9,
-          stagger: 0.12,
-          ease: "power3.out",
-        },
-      );
-
-      if (window.matchMedia("(min-width: 1024px)").matches) {
-        loops.push(gsap.to(site, {
-          y: "-=8",
-          duration: 3.6,
-          yoyo: true,
-          repeat: -1,
-          ease: "sine.inOut",
-          delay: 1,
-        }));
-        loops.push(gsap.to(phone, {
-          y: "-=10",
-          duration: 4.1,
-          yoyo: true,
-          repeat: -1,
-          ease: "sine.inOut",
-          delay: 1.2,
-        }));
-      }
-
-      if (bars.length) {
-        loops.push(gsap.fromTo(
-          bars,
-          { scaleX: 0.4, opacity: 0.3 },
-          {
-            scaleX: 1,
-            opacity: 1,
-            duration: 1.3,
-            stagger: 0.16,
-            ease: "power2.out",
-            repeat: -1,
-            repeatDelay: 2.2,
-            yoyo: true,
-          },
-        ));
-      }
-
-      if (status.length) {
-        loops.push(gsap.to(status, {
-          opacity: 0.4,
-          duration: 0.85,
-          stagger: { each: 0.3, repeat: -1, yoyo: true },
-          ease: "sine.inOut",
-        }));
-      }
-
-      if (slots.length) {
-        loops.push(gsap.to(slots, {
-          borderColor: "color-mix(in oklab, #5fb8a8 50%, transparent)",
-          duration: 1.1,
-          stagger: { each: 0.5, repeat: -1, yoyo: true },
-          ease: "sine.inOut",
-        }));
-      }
-    }, el);
-
-    // Endless loops only run while the devices are on screen.
-    const io = new IntersectionObserver(([entry]) => {
-      for (const t of loops) t.paused(!entry.isIntersecting);
-    });
-    io.observe(el);
-
-    return () => {
-      io.disconnect();
-      ctx.revert();
-    };
-  }, [reduced]);
-
+/** Zelo and Lume as two cards in depth, trading places (CSS only). */
+export function HeroDevices({ className = "" }: { className?: string }) {
   return (
     <div
-      ref={root}
-      className={`relative w-full ${className}`}
-      aria-hidden="true"
+      className={`hero-in w-full [perspective:1400px] ${className}`}
+      style={{ "--i": 3 } as React.CSSProperties}
     >
-      <div className="mx-auto flex max-w-lg flex-col items-stretch gap-4 sm:max-w-xl lg:relative lg:mx-0 lg:max-w-none lg:block lg:h-[min(28rem,52vh)] lg:w-full">
-        {/* Site */}
-        <div
-          data-device="site"
-          className="w-full lg:absolute lg:right-[8%] lg:top-0 lg:w-[min(100%,28rem)]"
-          style={{ opacity: reduced ? 1 : undefined }}
-        >
-          <div className="overflow-hidden rounded-2xl border border-[var(--line)] bg-[color-mix(in_oklab,var(--surface)_94%,transparent)] shadow-[0_24px_48px_rgba(0,0,0,0.4)] backdrop-blur-sm">
-            <div className="flex items-center gap-2 border-b border-[var(--line)] px-3 py-2 sm:px-4 sm:py-2.5">
-              <span className="h-2 w-2 rounded-full bg-[#e07a55]/80 sm:h-2.5 sm:w-2.5" />
-              <span className="h-2 w-2 rounded-full bg-[#d4b86a]/80 sm:h-2.5 sm:w-2.5" />
-              <span className="h-2 w-2 rounded-full bg-[#a8bd72]/80 sm:h-2.5 sm:w-2.5" />
-              <span className="ml-2 h-4 flex-1 rounded-md bg-[var(--bg)]/80 ring-1 ring-[var(--line)] sm:h-5" />
-            </div>
-            <div className="grid gap-3 p-3 sm:grid-cols-[1fr_0.9fr] sm:p-4">
-              <div className="space-y-2">
-                <div
-                  data-bar
-                  className="h-2.5 w-[58%] origin-left rounded-full bg-[var(--accent)]/70 sm:h-3"
-                />
-                <div
-                  data-bar
-                  className="h-2 w-[78%] origin-left rounded-full bg-[var(--ink)]/25"
-                />
-                <div
-                  data-bar
-                  className="h-2 w-[64%] origin-left rounded-full bg-[var(--ink)]/18"
-                />
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {[
-                    { label: "Livre", tone: "var(--accent)" },
-                    { label: "PIX", tone: "var(--accent-hot)" },
-                    { label: "Serviço", tone: "var(--accent-cool)" },
-                  ].map((s) => (
-                    <span
-                      key={s.label}
-                      data-status
-                      className="inline-flex items-center gap-1 rounded-md border border-[var(--line)] bg-[var(--bg)]/70 px-2 py-1 text-[9px] font-medium uppercase tracking-wider text-[var(--ink-muted)] sm:text-[10px]"
-                    >
-                      <i
-                        className="block h-1.5 w-1.5 rounded-full"
-                        style={{ background: s.tone }}
-                      />
-                      {s.label}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <div className="rounded-xl border border-[var(--line)] bg-[var(--bg)]/60 p-2.5 sm:p-3">
-                <div className="mb-2 text-[9px] uppercase tracking-[0.18em] text-[var(--ink-muted)] sm:text-[10px]">
-                  Painel
-                </div>
-                <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
-                  {["OS", "Agenda", "Caixa", "Cliente"].map((cell) => (
-                    <div
-                      key={cell}
-                      className="rounded-lg border border-[var(--line)] bg-[var(--surface)]/80 px-1.5 py-2 text-center text-[10px] text-[var(--ink-muted)] sm:py-2.5 sm:text-[11px]"
-                    >
-                      {cell}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* App */}
-        <div
-          data-device="phone"
-          className="mx-auto w-[min(100%,14rem)] sm:w-[min(100%,15rem)] lg:absolute lg:bottom-0 lg:right-0 lg:mx-0 lg:w-[11.5rem]"
-          style={{ opacity: reduced ? 1 : undefined }}
-        >
-          <div className="overflow-hidden rounded-[1.5rem] border border-[var(--line)] bg-[#0a0e14] shadow-[0_24px_48px_rgba(0,0,0,0.45)] ring-1 ring-white/10 sm:rounded-[1.75rem]">
-            <div className="mx-auto mt-2 h-1.5 w-14 rounded-full bg-white/15" />
-            <div className="space-y-2 px-2.5 pb-3.5 pt-3 sm:px-3 sm:pb-4">
-              <div className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[var(--accent-cool)] sm:text-[10px]">
-                App · hoje
-              </div>
-              {[
-                { t: "09:00", n: "Confirmado", ok: true },
-                { t: "10:30", n: "Sinal PIX", ok: false },
-                { t: "14:00", n: "No link", ok: false },
-              ].map((row) => (
-                <div
-                  key={row.t}
-                  data-slot
-                  className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-2 py-1.5 sm:px-2.5 sm:py-2"
-                >
-                  <span className="font-mono text-[9px] text-white/45 sm:text-[10px]">
-                    {row.t}
-                  </span>
-                  <span className="flex-1 truncate text-[10px] text-white/80 sm:text-[11px]">
-                    {row.n}
-                  </span>
-                  <span
-                    className={`h-1.5 w-1.5 rounded-full ${
-                      row.ok ? "bg-[var(--accent)]" : "bg-[var(--accent-hot)]"
-                    }`}
-                  />
-                </div>
-              ))}
-              <div className="mt-1 h-7 rounded-xl bg-[var(--accent)]/20 ring-1 ring-[var(--accent)]/30 sm:h-8" />
-            </div>
-          </div>
-        </div>
+      <div className="grid pt-10 [transform-style:preserve-3d]">
+        {DEVICES.map((device, index) => (
+          <Link
+            key={device.name}
+            href={`/${device.name.toLowerCase()}`}
+            className="hero-card block rounded-2xl [grid-area:1/1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            style={{ animationDelay: `${index * -5}s` }}
+          >
+            <Screens device={device} eager={index === 0} />
+          </Link>
+        ))}
       </div>
+      <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-[var(--ink-muted)]">
+        {DEVICES.map((device) => (
+          <Link
+            key={device.name}
+            href={`/${device.name.toLowerCase()}`}
+            className="underline-offset-4 transition-all duration-200 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+          >
+            <strong className="font-semibold text-[var(--ink)]">{device.name}</strong> {device.about}
+          </Link>
+        ))}
+      </p>
     </div>
   );
-}
-
-/** @deprecated use HeroBackdrop + HeroDevices */
-export function HeroScene() {
-  return <HeroBackdrop />;
 }

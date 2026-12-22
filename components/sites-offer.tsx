@@ -6,6 +6,7 @@ import { CTA_LABEL, SITES_OFFER } from "@/lib/content";
 import { WA_HIRE_HREF } from "@/lib/whatsapp";
 import { HireCta } from "@/components/hire-cta";
 import { Reveal } from "@/components/reveal";
+import { trackSpot } from "@/lib/spot";
 
 export function SitesOffer() {
   return (
@@ -40,13 +41,14 @@ export function SitesOffer() {
 
           <div
             data-reveal-child
-            className="mt-8 grid gap-5 sm:mt-12 sm:gap-6 lg:mx-auto lg:max-w-4xl lg:grid-cols-2"
+            className="mt-8 grid gap-5 sm:mt-12 sm:gap-6 lg:grid-cols-3"
             style={{ opacity: 0 }}
           >
             {SITES_OFFER.gallery.map((item) => (
               <figure
                 key={item.label}
-                className="flex flex-col overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)]"
+                onPointerMove={trackSpot}
+                className="spot group flex flex-col overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)]"
               >
                 <div className="border-b border-[var(--line)] px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-[var(--ink-muted)] sm:text-xs sm:tracking-[0.2em]">
                   {item.label}
@@ -57,11 +59,23 @@ export function SitesOffer() {
                     alt={item.alt}
                     fill
                     sizes="(min-width: 1024px) 448px, 100vw"
-                    className="object-cover object-top"
+                    className="shot-scroll object-cover object-top transition-[object-position] duration-[7000ms] ease-linear group-focus-within:object-bottom group-hover:object-bottom motion-reduce:!object-top motion-reduce:transition-none"
                   />
                 </div>
                 <figcaption className="border-t border-[var(--line)] px-4 py-3 text-sm text-[var(--ink-muted)]">
                   {item.caption}
+                  {"href" in item && (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 flex min-h-11 w-fit items-center gap-1.5 font-medium text-[var(--accent)] underline-offset-4 transition-all duration-200 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                    >
+                      Ver no ar
+                      <span aria-hidden>↗</span>
+                      <span className="sr-only"> (abre em nova aba)</span>
+                    </a>
+                  )}
                 </figcaption>
               </figure>
             ))}

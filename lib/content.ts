@@ -8,8 +8,8 @@ export const HERO = {
 
 export const CTA_LABEL = "Quero contratar";
 
-export const WA_PHONE_DIGITS = "5562998286169";
-export const WA_PHONE_DISPLAY = "(62) 99828-6169";
+export const WA_PHONE_DIGITS = "5562994267841";
+export const WA_PHONE_DISPLAY = "(62) 99426-7841";
 
 /** Company registration shown in the footer. */
 export const COMPANY = {
@@ -36,7 +36,7 @@ export const SITES_OFFER = {
   points: [
     {
       title: "Landing de produto",
-      body: "Uma página focada: oferta, prova e CTA. Como as landings da Charles Veículos e da Aliança Móveis.",
+      body: "Uma página focada: oferta, prova e CTA. Como a landing da Aliança Móveis.",
     },
     {
       title: "Site institucional",
@@ -49,16 +49,25 @@ export const SITES_OFFER = {
   ],
   gallery: [
     {
-      src: "/landings/charles.jpg",
-      alt: "Landing da Charles Veículos: seminovos em Anápolis-GO, com botão de WhatsApp.",
-      label: "Landing · Charles Veículos",
-      caption: "Seminovos em Anápolis — estoque e WhatsApp na primeira dobra.",
-    },
-    {
-      src: "/landings/alianca.jpg",
+      src: "/landings/alianca-nova.jpg",
       alt: "Landing da Aliança Móveis: cadeiras para escritório em Anápolis-GO, com pedido de orçamento.",
       label: "Landing · Aliança Móveis",
+      href: "https://alianca.winnertecnologia.com.br",
       caption: "Catálogo de cadeiras com pedido de orçamento direto no WhatsApp.",
+    },
+    {
+      src: "/landings/inutre.jpg",
+      alt: "Loja virtual Inutre: cosméticos, suplementos e nutracêuticos.",
+      label: "Loja virtual · Inutre",
+      href: "https://inutre.com",
+      caption: "Ajustes de layout e loja em WordPress e WooCommerce.",
+    },
+    {
+      src: "/landings/portfolio.jpg",
+      alt: "Portfólio de Eduardo Dias, desenvolvedor web em Anápolis-GO.",
+      label: "Portfólio · Eduardo Dias",
+      href: "https://portifolio-eduardo-dias.vercel.app",
+      caption: "Projetos, trajetória e contato numa página só, em português e inglês.",
     },
   ],
 } as const;
@@ -70,6 +79,8 @@ export type Product = {
   functionLine: string;
   nicheLine: string;
   note?: string;
+  /** Internal product page, when it exists. */
+  href?: string;
 };
 
 export const PRODUCTS: Product[] = [
@@ -78,24 +89,28 @@ export const PRODUCTS: Product[] = [
     functionLine:
       "Opera o dia da loja no computador e no celular: placa, vaga, PIX e WhatsApp.",
     nicheLine: "Para estética, lava-jato e oficina.",
+    href: "/zelo",
   },
   {
     name: "Alfa",
     functionLine:
       "Cadastro, produção, nota fiscal e relatórios no mesmo sistema industrial.",
     nicheLine: "Para indústria.",
+    href: "/alfa",
   },
   {
     name: "Lume",
     functionLine:
       "Agenda do salão sem horário duplicado: cliente, profissional e WhatsApp no mesmo fluxo.",
     nicheLine: "Para salões de beleza.",
+    href: "/lume",
   },
   {
     name: "Laço",
     functionLine:
       "Fidelidade white-label: app do cliente, app da equipe, painel e marca do negócio.",
     nicheLine: "Para postos e varejo.",
+    href: "/laco",
   },
 ];
 
@@ -123,6 +138,7 @@ export type CaseStudy = {
   product: string;
   name: string;
   href?: string;
+  logo?: { src: string; width: number; height: number };
   challenge: string;
   solution: string;
 };
@@ -148,6 +164,7 @@ export const CASES: CaseStudy[] = [
   {
     product: "Alfa",
     name: "Frutmix",
+    logo: { src: "/clients/frutmix.png", width: 640, height: 183 },
     challenge:
       "Indústria precisa de cadastro, produção, nota fiscal e relatórios no mesmo fluxo.",
     solution: "Cliente do Alfa: o sistema industrial concentra essas operações.",
@@ -182,8 +199,7 @@ export const SOCIAL = {
   },
   instagram: {
     label: "Instagram",
-    // Temporary: founder's profile until the company has its own account.
-    href: "https://www.instagram.com/dudu_diaspf/",
+    href: "https://www.instagram.com/winnertechbr/",
   },
   linkedin: {
     label: "LinkedIn",
