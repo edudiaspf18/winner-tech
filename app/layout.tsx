@@ -65,7 +65,7 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html:
-              'history.scrollRestoration="manual";if(performance.getEntriesByType("navigation")[0]?.type==="reload"&&location.hash)history.replaceState(history.state,"",location.pathname+location.search)',
+              'history.scrollRestoration="manual";if(performance.getEntriesByType("navigation")[0]?.type==="reload"&&location.hash)history.replaceState(history.state,"",location.pathname+location.search);addEventListener("load",()=>{scrollTo(0,0);setTimeout(()=>scrollTo(0,0),400)})',
           }}
         />
         <ActiveProductProvider>

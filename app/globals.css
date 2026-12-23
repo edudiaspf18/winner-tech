@@ -372,60 +372,28 @@ a {
   .hero-card { animation-play-state: paused; }
 }
 
-/* Opening curtain: stage drapes tied back to the sides */
-.intro { animation: intro-off 0s 3.4s forwards; }
-
-.intro-drape {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 50.5%;
-  /* Fabric folds; they tighten as the drape is gathered */
-  background: repeating-linear-gradient(90deg, #05070c 0%, #161d2b 5.5%, #0b0f19 9%, #05070c 12.5%);
-  background-size: 100% 100%;
-  animation: drape-open 1.7s 1.55s cubic-bezier(0.65, 0, 0.25, 1) forwards;
+/* Opening: circuit, chip and a dive through it */
+.intro { animation: intro-off 0s 3s forwards; }
+.intro-window { animation: dive 1.05s 1.9s cubic-bezier(0.7, 0, 0.3, 1) forwards; }
+.intro-chip {
+  border-color: #232c40;
+  animation:
+    chip-on 0.35s 1.45s forwards,
+    dive 1.05s 1.9s cubic-bezier(0.7, 0, 0.3, 1) forwards,
+    chip-clear 0.45s 1.95s forwards;
 }
+.intro-scene { animation: scene-out 0.5s 1.9s ease-in forwards; }
+.intro-trace { stroke-dasharray: 1; animation: trace-in 0.8s var(--d) cubic-bezier(0.5, 0, 0.2, 1) backwards; }
+.intro-pulse { stroke-dasharray: 0.14 2; stroke-dashoffset: 0.14; animation: pulse-in 0.9s calc(var(--d) + 0.3s) cubic-bezier(0.4, 0, 0.6, 1) 2 both; }
+.intro-system { color: #3a4358; animation: system-on 0.25s forwards; }
+.intro-progress { transform-origin: left; animation: progress 1.5s cubic-bezier(0.6, 0.1, 0.3, 1) backwards; }
 
-.intro-drape-left { left: 0; }
-.intro-drape-right { right: 0; transform: scaleX(-1); }
-
-@keyframes drape-open {
-  0% {
-    clip-path: polygon(0 0, 100% 0, 100% 25%, 100% 50%, 100% 64%, 100% 75%, 100% 100%, 0 100%);
-    background-size: 100% 100%;
-  }
-  55% {
-    clip-path: polygon(0 0, 92% 0, 62% 26%, 30% 50%, 12% 64%, 24% 78%, 36% 100%, 0 100%);
-    background-size: 55% 100%;
-  }
-  100% {
-    clip-path: polygon(0 0, 0 0, 0 25%, 0 50%, 0 64%, 0 75%, 0 100%, 0 100%);
-    background-size: 25% 100%;
-  }
-}
-
-/* Valance with the W seam, trimmed in the accent colour */
-.intro-valance {
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 24%;
-  background: #a8bd73;
-  clip-path: polygon(0 0, 100% 0, 100% 56%, 75% 100%, 50% 68%, 25% 100%, 0 56%);
-  animation: valance-up 0.9s 2.2s cubic-bezier(0.7, 0, 0.2, 1) forwards;
-}
-
-.intro-valance > div {
-  height: calc(100% - 3px);
-  background: repeating-linear-gradient(90deg, #07090f 0, #1a2233 2.5%, #07090f 5%);
-  clip-path: polygon(0 0, 100% 0, 100% 56%, 75% 100%, 50% 68%, 25% 100%, 0 56%);
-}
-
-.intro-brand { animation: intro-brand-out 0.45s 1.35s cubic-bezier(0.6, 0, 0.8, 0.4) forwards; }
-.intro-letter { display: inline-block; animation: intro-letter 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
-.intro-rule { animation: intro-rule 0.7s 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
-
-@keyframes valance-up { to { transform: translateY(-105%); } }
-@keyframes intro-brand-out { to { opacity: 0; transform: scale(1.35); } }
-@keyframes intro-letter { from { transform: translateY(110%); } }
-@keyframes intro-rule { from { transform: scaleX(0); } }
+@keyframes dive { to { transform: scale(16); } }
+@keyframes chip-clear { to { background-color: transparent; opacity: 0; } }
+@keyframes scene-out { to { opacity: 0; transform: scale(1.6); } }
+@keyframes trace-in { from { stroke-dashoffset: 1; } }
+@keyframes pulse-in { from { stroke-dashoffset: 0.14; } to { stroke-dashoffset: -1; } }
+@keyframes chip-on { to { border-color: #a8bd73; color: #a8bd73; } }
+@keyframes system-on { to { color: #eef0ea; } }
+@keyframes progress { from { transform: scaleX(0); } }
 @keyframes intro-off { to { visibility: hidden; } }
